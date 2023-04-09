@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project does not adhere to [Semantic Versioning](http://semver.org/).
 
 ## 0.5.3 (Unreleased)
+### Added
+* We now provide a guix.scm file to easily set up a build environment
+  with `guix shell`. See INSTALL.md for more information.
+
 ### Changed
 * dune-dpg now requires at least version 2.7.1 of the Dune core modules
   and has been tested to be compatible with version 2.10.
