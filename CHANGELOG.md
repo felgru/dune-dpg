@@ -9,6 +9,10 @@ and this project does not adhere to [Semantic Versioning](http://semver.org/).
 * dune-dpg now requires at least version 2.7.1 of the Dune core modules
   and has been tested to be compatible with version 2.8.
 
+### Fixed
+* `changeGridView` now works on `NormalizedBasis`, `InnerProduct` and
+  `BilinearForm`.
+
 ## 0.5.2 - 2023-04-30
 ### Added
 * The ASTI example programs now have a -t argument that logs the runtime
