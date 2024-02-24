@@ -7,11 +7,18 @@ and this project does not adhere to [Semantic Versioning](http://semver.org/).
 ## 0.5.3 (Unreleased)
 ### Changed
 * dune-dpg now requires at least version 2.7.1 of the Dune core modules
-  and has been tested to be compatible with version 2.8.
+  and has been tested to be compatible with version 2.10.
 
 ### Fixed
 * `changeGridView` now works on `NormalizedBasis`, `InnerProduct` and
   `BilinearForm`.
+
+### Removed
+* When building against dune-localfunctions 2.10, the interpolate
+  methods of dune-dpg's LocalInterpolation classes only accept functions
+  that are callables with one argument, returning the evaluation. The old
+  f.evaluate(x, y) interface has been removed in dune-localfunctions 2.10
+  and is thus not supported anymore.
 
 ## 0.5.2 - 2023-04-30
 ### Added
