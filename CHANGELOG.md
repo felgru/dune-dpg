@@ -14,6 +14,10 @@ and this project does not adhere to [Semantic Versioning](http://semver.org/).
   `BilinearForm`.
 
 ### Removed
+* refinedglobalbasis.hh still contained a fallback for the deprecated
+  `BasisBuilder` namespace, which we've renamed in 0.4 to `BasisFactory`
+  in accordance with a rename in dune-functions 2.6. This last
+  `BasisBuilder` namespace has now been removed.
 * When building against dune-localfunctions 2.10, the interpolate
   methods of dune-dpg's LocalInterpolation classes only accept functions
   that are callables with one argument, returning the evaluation. The old
