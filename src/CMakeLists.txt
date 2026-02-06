@@ -1,3 +1,8 @@
+if(dune-common_VERSION VERSION_GREATER_EQUAL 2.12)
+  link_libraries(Dune::Functions)
+  link_libraries(Dune::DPG)
+endif()
+
 if(dune-subgrid_FOUND)
   add_executable("dune_dpg_error" dune_dpg_error.cc)
   add_dune_suitesparse_flags(dune_dpg_error)

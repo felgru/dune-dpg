@@ -10,7 +10,9 @@
 #include <dune/common/fvector.hh>
 #include <dune/common/version.hh>
 
+#if DUNE_VERSION_LT(DUNE_COMMON,2,10)
 #include <dune/localfunctions/common/localinterpolation.hh>
+#endif
 
 #include "bernsteinbasisevaluation.hh"
 
