@@ -12,7 +12,9 @@
 
 #include <dune/localfunctions/common/localbasis.hh>
 #include <dune/localfunctions/common/localfiniteelementtraits.hh>
+#if DUNE_VERSION_LT(DUNE_COMMON,2,10)
 #include <dune/localfunctions/common/localinterpolation.hh>
+#endif
 
 
 namespace Dune

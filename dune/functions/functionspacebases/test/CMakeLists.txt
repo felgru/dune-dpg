@@ -1,3 +1,7 @@
+if(dune-common_VERSION VERSION_GREATER_EQUAL 2.12)
+  link_libraries(Dune::DPG)
+endif()
+
 if(dune-subgrid_FOUND)
   dune_add_test(SOURCES hangingnodelagrangebasistest.cc
                 LABELS nompi)

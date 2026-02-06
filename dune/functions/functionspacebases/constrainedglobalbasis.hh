@@ -11,6 +11,10 @@
 #include <dune/common/deprecated.hh>
 #include <dune/common/reservedvector.hh>
 #include <dune/common/typeutilities.hh>
+#include <dune/common/version.hh>
+#if DUNE_VERSION_GTE(DUNE_COMMON,2,12)
+#include <dune/common/typetree/treepath.hh>
+#endif
 
 #include <dune/dpg/functions/concepts.hh>
 #include <dune/functions/common/type_traits.hh>
@@ -51,7 +55,11 @@ public:
   using PreBasis = PB;
 
   //! The empty prefix path that identifies the root in the local ansatz tree
+#if DUNE_VERSION_GTE(DUNE_COMMON,2,12)
+  using PrefixPath = TypeTree::TreePath<>;
+#else
   using PrefixPath = TypeTree::HybridTreePath<>;
+#endif
 
   //! The grid view that the FE space is defined on
   using GridView = typename PreBasis::GridView;

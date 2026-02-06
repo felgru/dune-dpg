@@ -14,6 +14,11 @@
 
 #include <boost/hana.hpp>
 
+#include <dune/common/version.hh>
+#if DUNE_VERSION_GTE(DUNE_COMMON,2,12)
+#include <dune/common/typetree/treepath.hh>
+#endif
+
 #include <dune/istl/bcrsmatrix.hh>
 #include <dune/istl/bvector.hh>
 #include <dune/istl/matrix.hh>
@@ -735,7 +740,11 @@ applyNonzeroDirichletBoundary(
   std::vector<double> dirichletValues;
   dirichletValues.resize(std::get<spaceIndex>(*solutionSpaces_).size());
   interpolate(std::get<spaceIndex>(*solutionSpaces_),
+#if DUNE_VERSION_GTE(DUNE_COMMON,2,12)
+              Dune::TypeTree::treePath(),
+#else
               Dune::TypeTree::hybridTreePath(),
+#endif
               dirichletValues, value,
               dirichletNodes);
 

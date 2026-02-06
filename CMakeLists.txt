@@ -15,8 +15,21 @@ list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake/modules"
 #include the dune macros
 include(DuneMacros)
 
+if(dune-common_VERSION VERSION_GREATER_EQUAL 2.12)
+# deactivate global include-directories
+dune_policy(SET DP_DEFAULT_INCLUDE_DIRS NEW)
+endif()
+
 # start a dune project with information from dune.module
 dune_project()
+if(dune-common_VERSION VERSION_GREATER_EQUAL 2.12)
+dune_add_library(dunedpg INTERFACE
+  EXPORT_NAME DPG
+  LINK_LIBRARIES ${DUNE_LIBS})
+
+# set include directories for dunedpg library
+dune_default_include_directories(dunedpg INTERFACE)
+endif()
 
 add_subdirectory("src")
 add_subdirectory("dune")
