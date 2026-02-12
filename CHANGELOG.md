@@ -6,33 +6,47 @@ and this project does not adhere to [Semantic Versioning](http://semver.org/).
 
 ## 0.6 (Unreleased)
 ### Added
-* We now provide a guix.scm file to easily set up a build environment
-  with `guix shell`. See INSTALL.md for more information.
 * A new cmake option `-DINSTALL_EXAMPLES=ON` can now be used to install
   the example programs from the src directory with `make install`.
   By default this option is disable, i.e. the example programs are not
   installed as before.
+* A new function `adaptivelyProjectFunctionToGrid` has been added which
+  projects a given function to a finite element grid that it adaptively
+  refines until the projection error is below a given threshold.
 
 ### Changed
 * dune-dpg now requires at least version 2.9 of the Dune core modules
-  and has been tested to be compatible with version 2.10.
+  and has been tested to be compatible with version 2.11.
+
+### Fixed
+
+### Deprecated
+
+### Removed
+* The deprecated spaces `PQkDGRefinedDGBasis`,
+  `PQkSubsampledDGNodalBasis`, `PQkDGSubsampledDGNodalBasis`,
+  `PQkFaceNodalBasis` and `PQkTraceNodalBasis` have been removed.
+  Instead they should be used under their new names starting with
+  Lagrange... .
+
+## 0.5.3 - 2026-02-12
+### Added
+* We now provide a guix.scm file to easily set up a build environment
+  with `guix shell`. See INSTALL.md for more information.
+
+### Changed
+* dune-dpg now requires at least version 2.7.1 of the Dune core modules
+  and has been tested to be compatible with version 2.11.
 
 ### Fixed
 * `changeGridView` now works on `NormalizedBasis`, `InnerProduct` and
   `BilinearForm`.
-
-### Deprecated
 
 ### Removed
 * refinedglobalbasis.hh still contained a fallback for the deprecated
   `BasisBuilder` namespace, which we've renamed in 0.4 to `BasisFactory`
   in accordance with a rename in dune-functions 2.6. This last
   `BasisBuilder` namespace has now been removed.
-* The deprecated spaces `PQkDGRefinedDGBasis`,
-  `PQkSubsampledDGNodalBasis`, `PQkDGSubsampledDGNodalBasis`,
-  `PQkFaceNodalBasis` and `PQkTraceNodalBasis` have been removed.
-  Instead they should be used under their new names starting with
-  Lagrange... .
 * When building against dune-localfunctions 2.10, the interpolate
   methods of dune-dpg's LocalInterpolation classes only accept functions
   that are callables with one argument, returning the evaluation. The old
