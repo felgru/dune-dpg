@@ -60,7 +60,7 @@ whatever is needed of the following lines:
   ```
 * To search Eigen in `$EIGENDIR`
   ```
-  CMAKE_FLAGS+=" -DEIGEN3_INCLUDE_DIR=$EIGENDIR"
+  CMAKE_FLAGS+=" -DEigen3_DIR=$EIGENDIR/cmake/"
   ```
 * To search SuiteSparse in `$SUITESPARSEDIR`
   ```

@@ -17,7 +17,7 @@ namespace Dune {
     EigenRowMatrix eigenMatrix(matrix.N(), matrix.M());
     for(size_t i = 0; i < matrix.N(); i++)
       for(size_t j = 0; j < matrix.M(); j++)
-        eigenMatrix(i, j) = matrix[i][j][0];
+        eigenMatrix(i, j) = matrix[i][j][0][0];
     return eigenMatrix;
   }
 
@@ -27,7 +27,7 @@ namespace Dune {
     matrix.setSize(eigenMatrix.rows(), eigenMatrix.cols());
     for(size_t i = 0; i < matrix.N(); i++)
       for(size_t j = 0; j < matrix.M(); j++)
-        matrix[i][j][0] = eigenMatrix(i, j);
+        matrix[i][j][0][0] = eigenMatrix(i, j);
   }
 
   template<class Vector>

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.1)
+cmake_minimum_required(VERSION 3.25)
 project(dune-dpg CXX)
 
 if(NOT (dune-common_DIR OR dune-common_ROOT OR
@@ -18,6 +18,7 @@ include(DuneMacros)
 if(dune-common_VERSION VERSION_GREATER_EQUAL 2.12)
 # deactivate global include-directories
 dune_policy(SET DP_DEFAULT_INCLUDE_DIRS NEW)
+dune_policy(SET DP_SUGGESTED_MODULE_DEPENDENCIES_REQUIRED_DOWNSTREAM NEW)
 endif()
 
 # start a dune project with information from dune.module
@@ -26,6 +27,7 @@ if(dune-common_VERSION VERSION_GREATER_EQUAL 2.12)
 dune_add_library(dunedpg INTERFACE
   EXPORT_NAME DPG
   LINK_LIBRARIES ${DUNE_LIBS})
+target_link_libraries(dunedpg INTERFACE Eigen3::Eigen)
 
 # set include directories for dunedpg library
 dune_default_include_directories(dunedpg INTERFACE)

@@ -65,7 +65,7 @@ if(dune-grid_VERSION VERSION_LESS 2.10)
 endif()
 target_link_dune_default_libraries("plot_extension")
 
-if(EIGEN3_VERSION VERSION_LESS 3.4)
+if(Eigen3_VERSION VERSION_LESS 3.4)
   message(WARNING "Not building plot_projection since your Eigen3 does not"
                   " is too old for our projection code.  Please install at"
                   " least Eigen 3.4.")
