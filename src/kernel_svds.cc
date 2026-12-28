@@ -53,7 +53,7 @@ std::vector<double> angles(unsigned int wltOrder,
   {
     for (const auto& quadPoint : quad) {
       using namespace boost::math::constants;
-      const double angle = 2*pi<double>()*(k+quadPoint.position())
+      const double angle = 2*pi<double>()*(k+quadPoint.position()[0])
                            / (1<<level) - pi<double>(); // Angle in [-pi,pi]
       angles.push_back(angle);
     }

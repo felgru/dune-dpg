@@ -120,7 +120,7 @@ computeScattering(std::vector<GridData>& scattering,
     // get values for all directions at position x_row
     for (size_t scatteringAngle=0;
          scatteringAngle<numS; ++scatteringAngle) {
-      uValues(scatteringAngle) = x[scatteringAngle][row];
+      uValues(scatteringAngle) = x[scatteringAngle][row][0];
     }
 
     kernelApproximation.applyToVector(uValues);

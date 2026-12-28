@@ -10,6 +10,9 @@
 #include <dune/common/fvector.hh>
 #include <dune/common/version.hh>
 
+#if DUNE_VERSION_GTE(DUNE_LOCALFUNCTIONS,2,11)
+#include <dune/localfunctions/utility/field.hh>
+#endif
 #if DUNE_VERSION_LT(DUNE_COMMON,2,10)
 #include <dune/localfunctions/common/localinterpolation.hh>
 #endif
@@ -57,7 +60,11 @@ namespace Dune
         {
           x[0] = static_cast<D>(i)/static_cast<D>(kdiv);
           x[1] = static_cast<D>(j)/static_cast<D>(kdiv);
+#if DUNE_VERSION_GTE(DUNE_LOCALFUNCTIONS,2,11)
+          field_cast(f(x), fEvaluations[n]);
+#else
           fEvaluations[n] = f(x);
+#endif
           detail::Pk2DBernsteinBasis<D, R, k>
               ::fillVectorOfEvaluations(x, vandermondeRow->begin());
           ++n;

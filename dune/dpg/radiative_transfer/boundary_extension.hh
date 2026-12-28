@@ -107,8 +107,10 @@ void getLocalMatrix(const LocalView& localView, Matrix& elementMatrix)
     // Compute the actual matrix entries
     for (size_t i=0; i<elementMatrix.N(); i++)
       for (size_t j=0; j<elementMatrix.M(); j++)
-        elementMatrix[i][j] += ( gradients[i] * gradients[j] )
-                              * quadPoint.weight() * integrationElement;
+        elementMatrix[i][j] += typename Matrix::block_type(
+            ( gradients[i] * gradients[j] )
+            * quadPoint.weight() * integrationElement
+          );
 
   }
 }

@@ -10,6 +10,9 @@
 
 #include <dune/geometry/type.hh>
 
+#if DUNE_VERSION_GTE(DUNE_LOCALFUNCTIONS,2,11)
+#include <dune/localfunctions/utility/field.hh>
+#endif
 #include <dune/localfunctions/common/localbasis.hh>
 #include <dune/localfunctions/common/localfiniteelementtraits.hh>
 #if DUNE_VERSION_LT(DUNE_COMMON,2,10)
@@ -73,7 +76,11 @@ namespace Dune
           {
             x[j] = (1.0*alpha[j])/k;
           }
+#if DUNE_VERSION_GTE(DUNE_LOCALFUNCTIONS,2,11)
+          field_cast(f(x), out[i]);
+#else
           out[i] = f(x);
+#endif
           i++;
         }
       }

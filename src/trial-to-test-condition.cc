@@ -37,7 +37,7 @@ Eigen::MatrixXd stiffnessMatrix(InnerProduct& innerProduct,
   Eigen::MatrixXd stiffnessMatrix(sm.N(), sm.M());
   for(size_t i = 0; i < sm.N(); i++) {
     for(size_t j = 0; j < sm.N(); j++) {
-      stiffnessMatrix(i, j) = sm[i][j][0];
+      stiffnessMatrix(i, j) = sm[i][j][0][0];
     }
   }
   return stiffnessMatrix;

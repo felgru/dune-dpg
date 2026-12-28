@@ -66,6 +66,7 @@ namespace Dune
     evaluateJacobian (const typename Traits::DomainType& x,
                       std::vector<typename Traits::JacobianType>& out) const
     {
+      using OutFieldType = Traits::JacobianType::block_type;
       out.resize(N);
       for(auto& o : out) {
         o[0][0] = 0; o[0][1] = 0;
@@ -99,10 +100,14 @@ namespace Dune
             const unsigned int nOut = index(outIndex);
 
             // x_0 derivative
-            out[nOut][0][0] += v0[coordinate] * bernsteinPolynomials[n];
+            out[nOut][0][0] += OutFieldType(
+                (v0[coordinate] * (bernsteinPolynomials[n]))[0]
+            );
 
             // x_1 derivative
-            out[nOut][0][1] += v1[coordinate] * bernsteinPolynomials[n];
+            out[nOut][0][1] += OutFieldType(
+                (v1[coordinate] * (bernsteinPolynomials[n]))[0]
+            );
           }
 
           n++;

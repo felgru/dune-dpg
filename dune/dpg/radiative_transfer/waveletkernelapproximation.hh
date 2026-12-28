@@ -56,7 +56,7 @@ namespace ScatteringKernelApproximation {
       quadWeight.resize(quad.size());
 
       for ( size_t iQuad=0; iQuad < quad.size(); iQuad++ ) {
-        quadPos(iQuad) = quad[iQuad].position()*(xmax-xmin)+xmin;
+        quadPos(iQuad) = quad[iQuad].position()[0]*(xmax-xmin)+xmin;
         quadWeight(iQuad) = quad[iQuad].weight()*(xmax-xmin);
       }
     }
@@ -333,7 +333,7 @@ namespace ScatteringKernelApproximation {
         std::transform(quad.cbegin(), quad.cend(), angle.data(),
             [&] (const auto& quadPoint) {
               // Angle in [-pi,pi]
-              return 2*r*(k+quadPoint.position())/(1<<maxLevel) - r;
+              return 2*r*(k+quadPoint.position()[0])/(1<<maxLevel) - r;
             });
         const double xmin = r *   k   * std::exp2(-(double)maxLevel+1) - r;
         const double xmax = r * (k+1) * std::exp2(-(double)maxLevel+1) - r;
@@ -365,7 +365,7 @@ namespace ScatteringKernelApproximation {
         std::transform(quad.cbegin(), quad.cend(), angle.data(),
             [&] (const auto& quadPoint) {
               // Angle in [-pi,pi]
-              return 2*r*(k+quadPoint.position())/(1<<maxLevel) - r;
+              return 2*r*(k+quadPoint.position()[0])/(1<<maxLevel) - r;
             });
         const double xmin = r *   k   * std::exp2(-(double)maxLevel+1) - r;
         const double xmax = r * (k+1) * std::exp2(-(double)maxLevel+1) - r;
@@ -713,7 +713,9 @@ namespace ScatteringKernelApproximation {
             subrangeBegin = std::transform(quad.cbegin(), quad.cend(),
               subrangeBegin,
               [&](const auto& quadPoint) {
-                double angle = 2*pi<double>()*(k+quadPoint.position())
+                using QuadPosType = std::remove_reference_t<decltype(quadPoint.position())>;
+                static_assert(QuadPosType::dimension == 1);
+                double angle = 2*pi<double>()*(k+quadPoint.position()[0])
                                / (1<<level) - pi<double>(); // Angle in [-pi,pi]
                 return FieldVector<double,2>{cos(angle),sin(angle)};
               });

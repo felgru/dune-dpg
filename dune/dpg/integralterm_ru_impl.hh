@@ -99,7 +99,9 @@ inline static void interiorImpl(LhsLocalView& lhsLocalView,
         {
           elementMatrix[i+lhsSpaceOffset+subElementOffset]
                        [j+rhsSpaceOffset]
-                  += (lhsValues[i] * rhsValues[j]) * integrationWeight;
+                  += typename MatrixType::block_type(
+                      (lhsValues[i] * rhsValues[j]) * integrationWeight
+                     );
         }
       }
     }
@@ -199,7 +201,9 @@ faceImpl(LhsLocalView& lhsLocalView,
           {
             elementMatrix[i+lhsSpaceOffset+subElementOffset]
                          [j+rhsSpaceOffset]
-                    += (lhsValues[i] * rhsValues[j]) * integrationWeight;
+                    += typename MatrixType::block_type(
+                        (lhsValues[i] * rhsValues[j]) * integrationWeight
+                       );
           }
         }
       }

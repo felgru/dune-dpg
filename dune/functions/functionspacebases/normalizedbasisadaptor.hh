@@ -193,7 +193,7 @@ public:
     innerProduct_.getLocalMatrix(localGramian);
     scalingWeights_.resize(localGramian.N());
     for(size_t i = 0, size = scalingWeights_.size(); i < size; i++)
-      scalingWeights_[i] = 1./std::sqrt(localGramian[i][i]);
+      scalingWeights_[i] = 1./std::sqrt(localGramian[i][i][0][0]);
 
     finiteElement_.setWrappedFiniteElementAndWeights(
         wrappedNode_.finiteElement(), scalingWeights_.begin());

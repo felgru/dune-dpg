@@ -323,7 +323,7 @@ struct localToGlobalCopier
     addToGlobalMatrix(
         testLocalView,
         solutionLocalView,
-        [&](size_t i, size_t j) -> double
+        [&](size_t i, size_t j) -> const typename LocalMatrix::block_type&
         {
           return elementMatrix[i+testLocalOffset][j+solutionLocalOffset];
         },
@@ -339,7 +339,7 @@ struct localToGlobalCopier
       addToGlobalMatrix(
           testLocalView,
           solutionLocalView,
-          [&](size_t i, size_t j) -> double
+          [&](size_t i, size_t j) -> const typename LocalMatrix::block_type&
           {
             return elementMatrix[i+testLocalOffset][j+solutionLocalOffset];
           },
