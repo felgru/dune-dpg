@@ -97,7 +97,6 @@ namespace Dune
       // In which section of the grid are we?
       /* What if we end up exactly on a vertex or an edge? */
       Dune::FieldVector<int,d> section;
-      size_t sectionIndex = 0;
       size_t sectionOffset = 0;
       typename Traits::DomainType inInSection;
       for(int i=d-1; i>=0; i--)
@@ -105,8 +104,6 @@ namespace Dune
         section[i]     = static_cast<int>(in[i]*s);
         if(section[i] >= s)
             section[i] = s-1;
-        sectionIndex  *= s;
-        sectionIndex  += section[i];
         sectionOffset *= (s*k+1);
         sectionOffset += section[i]*k;
         inInSection[i] = in[i]*s - section[i];
@@ -139,7 +136,6 @@ namespace Dune
       // In which section of the grid are we?
       /* What if we end up exactly on a vertex or an edge? */
       Dune::FieldVector<int,d> section;
-      size_t sectionIndex = 0;
       size_t sectionOffset = 0;
       typename Traits::DomainType inInSection;
       for(int i=d-1; i>=0; i--)
@@ -147,8 +143,6 @@ namespace Dune
         section[i]     = static_cast<int>(in[i]*s);
         if(section[i] >= s)
             section[i] = s-1;
-        sectionIndex  *= s;
-        sectionIndex  += section[i];
         sectionOffset *= (s*k+1);
         sectionOffset += section[i]*k;
         inInSection[i] = in[i]*s - section[i];
