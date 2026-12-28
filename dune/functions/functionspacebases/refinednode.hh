@@ -6,9 +6,8 @@
 #include <dune/common/hybridutilities.hh>
 #include <dune/common/math.hh>
 #include <dune/common/std/type_traits.hh>
+#include <dune/common/typetree/traversal.hh>
 #include <dune/functions/functionspacebases/referencerefinementfactory.hh>
-#include <dune/typetree/traversal.hh>
-#include <dune/typetree/visitor.hh>
 
 namespace Dune {
 namespace Functions {
@@ -72,71 +71,28 @@ struct DGRefinedPreBasisConstants<2, level, k>
   const static int numberOfSubQuads      = power(4, level);
 };
 
-class ResetSubElementsVisitor
-  : public TypeTree::TreeVisitor
-  , public TypeTree::DynamicTraversal
-{
-  template<typename Node_>
-  using hasResetSubElements
-      = decltype(std::declval<Node_>().resetSubElements());
-
-public:
-  template<typename Node, typename TreePath>
-  void pre(Node& node, TreePath treePath)
-  {}
-
-  template<typename Node, typename TreePath>
-  void post(Node& node, TreePath treePath)
-  {}
-
-  template<typename Node, typename TreePath>
-  void leaf(Node& node, TreePath treePath)
-  {
-    if constexpr (Std::is_detected<hasResetSubElements, Node>{})
-      node.resetSubElements();
-  }
-};
+template<typename Node>
+using hasResetSubElements = decltype(std::declval<Node>().resetSubElements());
 
 template<typename Tree>
 void resetSubElementsOfTree(Tree& tree)
 {
-  ResetSubElementsVisitor visitor{};
-  TypeTree::applyToTree(tree,visitor);
+  TypeTree::forEachLeafNode(
+      tree,
+      [&](auto& node) {
+        if constexpr (Std::is_detected<hasResetSubElements, std::remove_reference_t<decltype(node)>>{})
+          node.resetSubElements();
+      }
+  );
 }
-
-template<typename Entity>
-struct BindToSubElementVisitor
-  : public TypeTree::TreeVisitor
-  , public TypeTree::DynamicTraversal
-{
-
-  template<typename Node, typename TreePath>
-  void pre(Node& node, TreePath treePath)
-  {}
-
-  template<typename Node, typename TreePath>
-  void post(Node& node, TreePath treePath)
-  {}
-
-  template<typename Node, typename TreePath>
-  void leaf(Node& node, TreePath treePath)
-  {
-    node.bindSubElement(subEntity_);
-  }
-
-  BindToSubElementVisitor(const Entity& subEntity)
-    : subEntity_(subEntity)
-  {}
-
-  const Entity& subEntity_;
-
-};
 
 template<typename Tree, typename Entity>
 void bindTreeToSubElement(Tree& tree, const Entity& subEntity)
 {
-  BindToSubElementVisitor<Entity> visitor(subEntity);
-  TypeTree::applyToTree(tree,visitor);
+  TypeTree::forEachLeafNode(
+      tree,
+      [&](auto& node) { node.bindSubElement(subEntity); }
+  );
 }
 
 }} // end namespace Dune::Functions

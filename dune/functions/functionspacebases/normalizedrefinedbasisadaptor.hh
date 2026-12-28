@@ -17,8 +17,6 @@
 
 #include <dune/istl/matrix.hh>
 
-#include <dune/typetree/leafnode.hh>
-
 #include "normalizedbasisadaptor/localfiniteelement.hh"
 
 

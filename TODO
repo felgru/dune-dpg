@@ -18,6 +18,9 @@ janitorial tasks:
   represented in the test space basis. This probably has to change.
   We might need to handle it in two different vectors represented in
   different bases.
+* Remove dofsPer member constants of PreBasis classes. They have been removed
+  from LagrangeDGPreBasis in dune-functions commit
+  7eb67348b3f94d05bfb23409ba39135ae6805d22.
 
 potential performance improvements:
 

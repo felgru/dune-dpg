@@ -8,15 +8,14 @@ and this project does not adhere to [Semantic Versioning](http://semver.org/).
 ### Added
 * A new cmake option `-DINSTALL_EXAMPLES=ON` can now be used to install
   the example programs from the src directory with `make install`.
-  By default this option is disable, i.e. the example programs are not
+  By default this option is disabled, i.e. the example programs are not
   installed as before.
 * A new function `adaptivelyProjectFunctionToGrid` has been added which
   projects a given function to a finite element grid that it adaptively
   refines until the projection error is below a given threshold.
 
 ### Changed
-* dune-dpg now requires at least version 2.9 of the Dune core modules
-  and has been tested to be compatible with version 2.11.
+* dune-dpg now requires at least version 2.11 of the Dune core modules.
 
 ### Fixed
 

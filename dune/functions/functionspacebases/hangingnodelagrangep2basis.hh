@@ -11,8 +11,6 @@
 
 #include <dune/localfunctions/lagrange/lagrangelfecache.hh>
 
-#include <dune/typetree/leafnode.hh>
-
 #include <dune/functions/functionspacebases/constrainedglobalbasis.hh>
 #include <dune/functions/functionspacebases/flatmultiindex.hh>
 #include <dune/functions/functionspacebases/nodes.hh>
