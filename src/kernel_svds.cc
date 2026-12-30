@@ -193,8 +193,10 @@ int main(int argc, char *argv[]) {
   }
 
   const size_t numS = m.rows();
-  Eigen::JacobiSVD<Eigen::MatrixXd, Eigen::NoQRPreconditioner>
-      kernelSVD(numS, numS, Eigen::ComputeThinU | Eigen::ComputeThinV);
+  Eigen::JacobiSVD<
+    Eigen::MatrixXd,
+    Eigen::NoQRPreconditioner | Eigen::ComputeThinU | Eigen::ComputeThinV>
+      kernelSVD(numS, numS);
   kernelSVD.compute(m);
 
   std::cout << kernelSVD.singularValues() << '\n';
